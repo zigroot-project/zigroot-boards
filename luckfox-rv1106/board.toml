@@ -1,0 +1,39 @@
+# Luckfox Pico board family (RV1106 SoC)
+requires = ["linux-rockchip-rv110x", "uboot-rockchip-rv110x", "busybox"]
+
+[board]
+name = "luckfox-rv1106"
+description = "Luckfox Pico series (RV1106 SoC, Cortex-A7)"
+target = "arm-linux-musleabihf"
+cpu = "cortex_a7"
+features = ["vfpv4", "neon"]
+kernel = "linux-rockchip-rv110x"
+
+[defaults]
+image_format = "ext4"
+rootfs_size = "256M"
+hostname = "luckfox"
+
+[[flash]]
+name = "sd-card"
+description = "Flash to SD card using dd"
+tool = "dd"
+requires = ["idblock.img", "uboot.img"]
+
+[[flash]]
+name = "rkdevtool"
+description = "Flash via USB using Rockchip rkdevtool"
+tool = "rkdevtool"
+requires = ["idblock.img", "uboot.img"]
+
+[options.variant]
+type = "choice"
+default = "pico"
+choices = ["pico", "pico-plus", "pico-pro", "pico-max"]
+description = "Luckfox Pico board variant"
+
+[options.boot_media]
+type = "choice"
+default = "sd"
+choices = ["sd", "emmc", "spi-nand"]
+description = "Boot media type"
